@@ -1,0 +1,34 @@
+{
+    "manifest_version": 3,
+    "name": "PowerApps Nav Hider",
+    "version": "1.0",
+    "description": "Detects PowerApps and optionally appends &hidenavbar=true to the URL.",
+    "permissions": [
+        "storage",
+        "activeTab",
+        "scripting"
+    ],
+    "host_permissions": [
+        "*://apps.powerapps.com/*"
+    ],
+    "action": {
+        "default_popup": "popup.html",
+        "default_title": "PowerApps Settings"
+    },
+    "content_scripts": [
+        {
+            "matches": [
+                "*://apps.powerapps.com/*"
+            ],
+            "js": [
+                "content.js"
+            ],
+            "run_at": "document_start"
+        }
+    ],
+    "icons": {
+        "16": "icon16.png",
+        "48": "icon48.png",
+        "128": "icon128.png"
+    }
+}
